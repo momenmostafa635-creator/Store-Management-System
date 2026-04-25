@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Store Management System</title>
+    <link
+      rel="shortcut icon"
+      href="images/store-solid.png"
+      type="image/x-icon"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="bg-primary text-white text-center py-4">
+      <h1 class="display-4 fw-bold">Store Management System</h1>
+      <p class="fs-5">Efficiently manage your product inventory</p>
+    </header>
+
+    <main>
+      <section>
+        <div class="container my-4 shadow py-4 px-0">
+          <div
+            class="section-title d-flex align-items-center text-primary border-3 border-bottom px-2 pb-2"
+          >
+            <i class="fas fa-plus-circle me-2 fa-2x"></i>
+            <h2>Add New Product</h2>
+          </div>
+          <form>
+            <div class="container mt-4 px-">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-floating mb-3">
+                    <input
+                      type="text"
+                      class="form-control py-4 pt-5 border-bottom border-primary border-3 rounded-0"
+                      id="productName"
+                      placeholder="productName"
+                    />
+                    <label for="productName">
+                      <i class="fas fa-tag"></i>
+                      product Name
+                    </label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating mb-3">
+                    <input
+                      type="number"
+                      class="form-control py-4 pt-5 border-bottom border-primary border-3 rounded-0"
+                      id="productPrice"
+                      placeholder="productPrice"
+                    />
+                    <label for="productPrice">
+                      <i class="fas fa-dollar-sign"></i>
+                      product Price
+                    </label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating mb-3">
+                    <input
+                      list="productCate"
+                      class="form-control py-4 pt-5 border-bottom border-primary border-3 rounded-0"
+                      id="productCategory"
+                      placeholder="productCategory"
+                    />
+                    <datalist id="productCate">
+                      <option value="Mobile"></option>
+                      <option value="TV"></option>
+                      <option value="Laptop"></option>
+                    </datalist>
+                    <label for="productCategory">
+                      <i class="fa-solid fa-border-all"></i>
+                      product Category
+                    </label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating mb-3">
+                    <input
+                      type="file"
+                      class="form-control py-4 pt-5 border-bottom border-primary border-3 rounded-0"
+                      id="productImage"
+                      placeholder="productImage"
+                    />
+                    <label for="productImage">
+                      <i class="fas fa-image"></i>
+                      product Image
+                    </label>
+                  </div>
+                </div>
+                <div class="col-md-12">
+                  <div class="form-floating mb-3">
+                    <textarea
+                      class="form-control py-4 pt-5 border-bottom border-primary border-3 rounded-0"
+                      id="productDescription"
+                      placeholder="productDescription"
+                    ></textarea>
+                    <label for="productDescription">
+                      <i class="fas fa-credit-card"></i>
+                      product Description
+                    </label>
+                  </div>
+                </div>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-5"
+                >
+                  <button
+                    id="addBtn"
+                    type="button"
+                    class="btn btn-primary"
+                  >
+                    Add Product
+                  </button>
+                  <button
+                    id="updBtn"
+                    type="button"
+                    class="btn btn-warning d-none"
+                  >
+                    Update Product
+                  </button>
+                  <input
+                    id="productSearch"
+                    type="text"
+                    class="form-control border border-3 border-black border-opacity-50 w-50"
+                    placeholder="Search Product By Name..."
+                  />
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+      <section>
+        <div class="container py-5">
+          <div
+            class="section-title d-flex align-items-center justify-content-between"
+          >
+            <h2 class="m-0">
+              <i class="fa-solid fa-grip me-2"></i>
+              Product Inventory
+            </h2>
+            <span class="badge text-bg-primary p-3 fs-5">0 Products</span>
+          </div>
+          <div id="rowData" class="row mt-5 gy-4">
+            <!-- <div class="col-md-4">
+              <div class="card position-relative">
+                <img
+                  src="./images/Apple-IPhone-17-With-FaceTime-256GB-8GB-RAM-_6058_1.webp"
+                  class="card-img-top"
+                  alt="iphone17"
+                />
+                <div class="card-body">
+                  <span class="badge text-bg-primary p-2 position-absolute top-0 end-0 m-2 fs-6">Mobile</span>
+
+                  <h3 class="card-title">Iphone 17</h3>
+                  <p class="card-text">
+                    Some quick example text to build on the card title and make
+                    up the bulk of the card’s content.
+                  </p>
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    <h3 class="text-primary">20,000 EGP</h3>
+                    <div class="d-flex">
+                      <button
+                        id="deleteProduct"
+                        class="btn btn-outline-danger rounded-end-0"
+                      >
+                        <i class="fas fa-trash"></i>
+                      </button>
+                      <button
+                        id="updateProduct"
+                        class="btn btn-outline-warning rounded-start-0"
+                      >
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> -->
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
